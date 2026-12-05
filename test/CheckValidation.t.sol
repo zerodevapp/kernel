@@ -98,13 +98,19 @@ contract CheckValidationTest is Test {
         assertTrue(Lib4337.checkValidation(_pack(MODE_BIT | 100, 0, address(0))));
     }
 
-    // --- exact MODE_BIT classification (strictly greater than the flag) -------
+    function test_Block_ExactModeBitValidAfter_RejectsBlockZero() public {
+        vm.roll(0);
+        assertFalse(Lib4337.checkValidation(_pack(MODE_BIT, MODE_BIT | 10, address(0))));
+    }
 
-    function test_ExactModeBitBound_ClassifiesAsTimestampMode() public pure {
-        // EntryPoint v0.9 uses block-number mode only when both bounds exceed the flag.
-        assertFalse(Lib4337._usesBlockNumberFormat(MODE_BIT, MODE_BIT));
-        assertFalse(Lib4337._usesBlockNumberFormat(MODE_BIT, MODE_BIT | 10));
-        // One bound below MODE_BIT → timestamp format.
+    function test_Block_ExactModeBitValidAfter_AcceptsBlockOne() public {
+        vm.roll(1);
+        assertTrue(Lib4337.checkValidation(_pack(MODE_BIT, MODE_BIT | 10, address(0))));
+    }
+
+    function test_ExactModeBitBound_ClassifiesAsBlockMode() public pure {
+        assertTrue(Lib4337._usesBlockNumberFormat(MODE_BIT, MODE_BIT));
+        assertTrue(Lib4337._usesBlockNumberFormat(MODE_BIT, MODE_BIT | 10));
         assertFalse(Lib4337._usesBlockNumberFormat(MODE_BIT - 1, MODE_BIT));
         assertFalse(Lib4337._usesBlockNumberFormat(MODE_BIT, MODE_BIT - 1));
     }
