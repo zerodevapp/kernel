@@ -381,11 +381,11 @@ contract IntersectValidationDataTest is Test {
         uint48 validAfter2,
         uint48 validUntil2
     ) public {
-        // EntryPoint v0.9 uses block number format only when both bounds exceed MODE_BIT.
-        validAfter1 = (validAfter1 & (TIMESTAMP_MASK - 1)) + MODE_BIT + 1;
-        validUntil1 = (validUntil1 & (TIMESTAMP_MASK - 1)) + MODE_BIT + 1;
-        validAfter2 = (validAfter2 & (TIMESTAMP_MASK - 1)) + MODE_BIT + 1;
-        validUntil2 = (validUntil2 & (TIMESTAMP_MASK - 1)) + MODE_BIT + 1;
+        // Set the mode bit while retaining all possible block-number bounds.
+        validAfter1 |= MODE_BIT;
+        validUntil1 |= MODE_BIT;
+        validAfter2 |= MODE_BIT;
+        validUntil2 |= MODE_BIT;
 
         uint256 val1 = createValidationData(validAfter1, validUntil1, address(0));
         uint256 val2 = createValidationData(validAfter2, validUntil2, address(0));

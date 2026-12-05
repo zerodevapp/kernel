@@ -77,9 +77,9 @@ library Lib4337 {
         return _intersectValidationData(a, b);
     }
 
-    /// @dev Returns true if validation data uses block number format per EntryPoint v0.9.
+    /// @dev The EntryPoint v0.9.0 release uses block mode when both bounds have MODE_BIT set.
     function _usesBlockNumberFormat(uint48 validAfter, uint48 validUntil) internal pure returns (bool) {
-        return validAfter > MODE_BIT && validUntil > MODE_BIT;
+        return validAfter >= MODE_BIT && validUntil >= MODE_BIT;
     }
 
     function _intersectValidationData(uint256 preValidationData, uint256 validationRes)
